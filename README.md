@@ -31,7 +31,7 @@
 | 现代 PC 端微信 | 几百 MB |
 
 ## 🛡️ 免责声明 (Disclaimer)
-*This is a LAN chat tool designed for educational purposes and pure geek fun. By default, it doesn’t encrypt any data; if you’re concerned about data security, then don’t use it.use it to transmit sensitive information.*
+*This is a LAN chat tool designed for educational purposes and pure geek fun. By default, it doesn’t encrypt any data; if you’re concerned about data security, then don’t use it.*
 
 ---
 *Copyright (c) 2026 Creative Gears / Trollface1145*
