@@ -312,14 +312,21 @@ void AppendChatText(const std::string &text)
 {
     if (text.rfind("[系统] ", 0) == 0)
     {
-        const std::string marker = "你已加入房间 ";
-        size_t pos = text.find(marker);
-        if (pos != std::string::npos)
+        const std::string markers[] = {"你已加入房间 ", "静默加入房间 ", "已进入房间 ", "房间 "};
+        for (const std::string& marker : markers)
         {
-            size_t start = pos + marker.length();
-            size_t end = text.find_first_of("，。", start);
-            g_activeRoom = text.substr(start, end == std::string::npos ? std::string::npos : end - start);
+            size_t pos = text.find(marker);
+            if (pos != std::string::npos)
+            {
+                size_t start = pos + marker.length();
+                size_t end = text.find_first_of("，。", start);
+                std::string room = text.substr(start, end == std::string::npos ? std::string::npos : end - start);
+                if (!room.empty()) g_activeRoom = room;
+                break;
+            }
         }
+        if (text.find("已退出房间") != std::string::npos)
+            g_activeRoom.clear();
     }
 
     if (text.rfind("[来自房间", 0) == 0 && text.find("用户") != std::string::npos && text.find("的消息]") != std::string::npos)
@@ -711,7 +718,22 @@ INT_PTR CALLBACK LoginDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPa
             EndDialog(hDlg, IDOK);
             return TRUE;
         }
+        else if (LOWORD(wParam) == IDCANCEL)
+        {
+            EndDialog(hDlg, IDCANCEL);
+            return TRUE;
+        }
         break;
+    case WM_SYSCOMMAND:
+        if ((wParam & 0xFFF0) == SC_CLOSE)
+        {
+            EndDialog(hDlg, IDCANCEL);
+            return TRUE;
+        }
+        break;
+    case WM_CLOSE:
+        EndDialog(hDlg, IDCANCEL);
+        return TRUE;
     }
     return FALSE;
 }

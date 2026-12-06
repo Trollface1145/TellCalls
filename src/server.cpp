@@ -165,11 +165,11 @@ void Repl() {
                 bool quietJoin = a.size() >= 4 && a[3] == "-qj";
                 if (quietJoin) {
                     r.pending.erase(a[2]); r.members.insert(a[2]); g_active_rooms[a[2]].insert(a[1]);
-                    SendToUser(a[2], "[系统] 房主已将你静默加入房间 " + a[1] + "，已自动进入。");
+                    SendToUser(a[2], "[系统] 房主已将你静默加入房间 " + a[1] + "，已可发言。");
                     std::cout << "已静默加入 " << a[2] << " 到房间 " << a[1] << "。" << std::endl;
                 } else if (r.pending.count(a[2])) {
                     r.pending.erase(a[2]); r.members.insert(a[2]); g_active_rooms[a[2]].insert(a[1]);
-                    SendToUser(a[2], "[系统] 你已加入房间 " + a[1] + "，已自动进入。");
+                    SendToUser(a[2], "[系统] 你已加入房间 " + a[1] + "，已可发言。");
                     std::cout << "已批准 " << a[2] << " 加入房间 " << a[1] << "。" << std::endl;
                 } else {
                     std::cout << "该用户没有加入申请，可使用 /approve " << a[1] << " " << a[2] << " -qj 静默加入。" << std::endl;
@@ -228,7 +228,7 @@ void HandleClient(SOCKET client) {
         if (ParseRoomPacket(msg, "{/roomcreate:", value)) {
             std::lock_guard<std::mutex> lock(g_mutex);
             if (g_rooms.count(value)) SendPacket(client, "[系统] 房间已存在。");
-            else { Room r; r.owner = clientName; r.members.insert(clientName); g_rooms[value] = r; g_active_rooms[clientName].insert(value); SendPacket(client, "[系统] 房间 " + value + " 创建成功，你是房主，已自动进入。"); }
+            else { Room r; r.owner = clientName; r.members.insert(clientName); g_rooms[value] = r; g_active_rooms[clientName].insert(value); SendPacket(client, "[系统] 房间 " + value + " 创建成功，你是房主，已可发言。"); }
             continue;
         }
         if (ParseRoomPacket(msg, "{/roomrequest:", value)) {
@@ -313,12 +313,12 @@ void HandleClient(SOCKET client) {
                 else if (quietJoin) {
                     it->second.pending.erase(approveUser); it->second.members.insert(approveUser);
                     g_active_rooms[approveUser].insert(first);
-                    SendToUser(approveUser, "[系统] 房主已将你静默加入房间 " + first + "，已自动进入。");
+                    SendToUser(approveUser, "[系统] 房主已将你静默加入房间 " + first + "，已可发言。");
                     SendPacket(client, "[系统] 已静默加入 " + approveUser + " 到房间 " + first + "。");
                 } else if (it->second.pending.count(approveUser)) {
                     it->second.pending.erase(approveUser); it->second.members.insert(approveUser);
                     g_active_rooms[approveUser].insert(first);
-                    SendToUser(approveUser, "[系统] 你的加入申请已通过，你已加入房间 " + first + "，已自动进入。");
+                    SendToUser(approveUser, "[系统] 你的加入申请已通过，你已加入房间 " + first + "，已可发言。");
                 } else SendPacket(client, "[系统] 没有该用户的待审批申请；可使用 /room approve " + first + " " + approveUser + " -qj 静默加入。");
             }
             else if (prefix == "{/roomreject:") {
