@@ -1,0 +1,10 @@
+^D:\MYCPPPROJECTS\TELLUS\BUILD\CMAKEFILES\6F8496B282EA72530791FEF2B832C712\GENERATE.STAMP.RULE
+setlocal
+E:\CMake\bin\cmake.exe -SD:/MyCppProjects/TellUs -BD:/MyCppProjects/TellUs/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/MyCppProjects/TellUs/build/TellUs.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
