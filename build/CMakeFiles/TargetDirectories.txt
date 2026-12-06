@@ -1,4 +1,0 @@
-D:/MyCppProjects/TellUs/build/CMakeFiles/server.dir
-D:/MyCppProjects/TellUs/build/CMakeFiles/client.dir
-D:/MyCppProjects/TellUs/build/CMakeFiles/ALL_BUILD.dir
-D:/MyCppProjects/TellUs/build/CMakeFiles/ZERO_CHECK.dir
